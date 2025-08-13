@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Virtual</title>
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="codigos/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="codigos/loja-experimental.css">
+    <style>
+        body {
+            font-family: 'Roboto Mono', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Contêiner dos produtos */
+        .produtos-container {
+            display: flex;
+            flex-wrap: wrap;        /* Quebra linha se faltar espaço */
+            gap: 20px;               /* Espaço entre os itens */
+            justify-content: space-around;
+            margin: 20px 0 40px 0;
+            padding: 0 20px;
+        }
+
+        /* Estilo das caixas de produto */
+        .produto-caixa {
+            width: 280px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 15px;
+            box-sizing: border-box;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .produto-caixa:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Imagem do produto */
+        .produto-caixa img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Título e descrição */
+        .produto-caixa h3 {
+            font-size: 1.4rem;
+            color: #333;
+            margin-top: 15px;
+        }
+
+        .produto-caixa p {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 10px 0;
+        }
+
+        /* Preço */
+        .produto-caixa .preco {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #28a745;
+            margin: 10px 0 20px;
+        }
+
+        /* Input de quantidade */
+        .input-box {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-box:focus {
+            border-color: #28a745;
+        }
+
+        /* Botão de compra */
+        .btn-comprar {
+            width: 80%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-comprar:hover {
+            background-color: #0056b3;
+        }
+
+        /* Carrinho */
+        .caixa-container {
+            background-color: white;
+            padding: 20px;
+            margin: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .itens-lista {
+            margin-top: 20px;
+            padding: 0;
+        }
+
+        .item {
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #333;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .produto-caixa {
+                width: calc(50% - 40px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .produto-caixa {
+                width: 100%;
+            }
+
+            .btn-comprar,
+            .input-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div>
+        <ul class="menu">
+            <li><a href="index.html">Página Inicial</a></li>
+            <li><a href="loja.html">Loja</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+        
+        <img class="logo" src="imagens/logo-loja.png" alt="Logo da Loja">
+        <h1>Bem-vindo à Nossa Loja</h1>
+    </div>
+    
+    <p><strong>Em breve os produtos estarão disponíveis aqui!</strong></p>
+    
+    <!-- Lista de produtos -->
+    <div class="produtos-container">
+        <!-- Produto 1 -->
+        <div class="produto-caixa">
+            <img src="pao.JPEG" alt="Produto 1">
+            <h3>Produto 1</h3>
+            <p>Descrição breve do Produto 1. Excelente qualidade e preço.</p>
+            <p class="preco">R$ 49,99</p>
+            <input type="number" id="quantidadeProduto1" class="input-box" placeholder="Quantidade" min="1">
+            <button class="btn-comprar" onclick="adicionarAoCarrinho('Produto 1', 49.99, 'quantidadeProduto1')">Adicionar ao Carrinho</button>
+        </div>
+
+        <!-- Produto 2 -->
+        <div class="produto-caixa">
+            <img src="https://via.placeholder.com/300x200" alt="Produto 2">
+            <h3>Produto 2</h3>
+            <p>Descrição breve do Produto 2. Ideal para o seu dia a dia.</p>
+            <p class="preco">R$ 69,99</p>
+            <input type="number" id="quantidadeProduto2" class="input-box" placeholder="Quantidade" min="1">
+            <button class="btn-comprar" onclick="adicionarAoCarrinho('Produto 2', 69.99, 'quantidadeProduto2')">Adicionar ao Carrinho</button>
+        </div>
+
+    
+        <div class="produto-caixa">
+            <img src="imagens/pao.JPEG" alt="Pão Frances">
+            <h3>Pão Frances</h3>
+            <p>Feito sob enconmenda</p>
+            <p class="preco">R$ 89,99</p>
+            <input type="number" id="quantidadeProduto3" class="input-box" placeholder="Quantidade" min="1">
+            <button class="btn-comprar" onclick="adicionarAoCarrinho('Produto 3', 89.99, 'quantidadeProduto3')">Adicionar ao Carrinho</button>
+        </div>
+    </div>
+
+    <!-- Carrinho -->
+    <div class="caixa-container">
+        <h2>Carrinho de Compras</h2>
+        <div id="carrinhoLista" class="itens-lista">
+            <!-- Itens adicionados aparecerão aqui -->
+        </div>
+    </div>
+
+    <div class="conteudo">
+        <img src="imagens/carrinho-compra.jpg" width="10%">
+    </div>
+    
+    <br>
+    
+    <div class="conteudo">
+        <p>Enquanto isso, confira este vídeo com mais informações:</p>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/OpImsaS6l1M" 
+        title="YouTube video player" frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen></iframe>
+    </div>
+
+    <h2>Nosso Local</h2>
+    <div class="conteudo">
+        <iframe 
+        src="https://www.google.com/maps/embed?pb=!1..."
+        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+    </div>
+
+</body>
+</html>
